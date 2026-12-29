@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#050508">
+    <title>Happy New Year</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <p class="eyebrow">2027 정미년</p>
+      <h1>The sheep you want is inside.</h1>
+
+      <div class="card-scene">
+        <div class="card" id="greeting-card">
+          <div class="box-flipper" id="box-flipper">
+            <div class="box-inner" id="box-inner">
+              <button class="box-face box-front" id="front-card" type="button" aria-label="상자 열기">
+                <img src="box_outside.png" alt="구멍 세 개가 있는 상자 바깥쪽" draggable="false">
+              </button>
+              <section class="box-face box-back" id="back-card" aria-label="상자 안쪽">
+                <img src="box_inside.png" alt="상자 안쪽" draggable="false">
+                <div class="sheep-box" id="sheep-box" aria-label="양을 담는 상자"></div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="hint" id="card-hint">상자를 눌러 열어 보세요</p>
+
+      <form class="controls" id="sheep-form" hidden>
+        <label class="sr-only" for="sheep-name">어떤 양을 갖고 싶나요?</label>
+        <div class="input-row">
+          <input
+            id="sheep-name"
+            name="sheep-name"
+            type="text"
+            maxlength="10"
+            autocomplete="off"
+            placeholder="원하는 것을 적어주세요. (예 : 행복, 건강, 사랑...)"
+            aria-describedby="status-message"
+          >
+          <button class="button button-add" id="add-sheep" type="submit" aria-label="양 추가하기" title="양 추가하기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          </button>
+        </div>
+        <div class="action-row">
+          <p class="status" id="status-message" role="status" aria-live="polite">상자에 원하는 "양"을 담아보세요.</p>
+          <div class="secondary-actions">
+            <button class="button button-quiet" id="reset-sheep" type="button" aria-label="양 초기화" title="양 초기화">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8m0-5v5h5" /></svg>
+            </button>
+            <button class="button button-save" id="save-card" type="button" aria-label="카드로 저장하기" title="카드로 저장하기">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" /></svg>
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <footer>— from The Little Prince. made by yoey</footer>
+    </main>
+  </body>
+</html>
