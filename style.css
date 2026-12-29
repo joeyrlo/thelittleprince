@@ -13,6 +13,7 @@
 body {
   min-width: 320px;
   min-height: 100vh;
+  min-height: 100svh;
   margin: 0;
   background:
     radial-gradient(ellipse at 50% 38%, rgb(37 51 86 / 16%), transparent 53%),
@@ -33,6 +34,7 @@ button {
 .page {
   display: flex;
   min-height: 100vh;
+  min-height: 100svh;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -53,11 +55,13 @@ footer {
 }
 
 h1 {
+  width: 100%;
   margin: 0 0 21px;
   font-family: "Nanum Myeongjo", "Batang", serif;
   font-size: clamp(21px, 4vw, 29px);
   font-weight: 800;
   letter-spacing: 0.04em;
+  text-align: center;
 }
 
 .card-scene {
@@ -113,7 +117,13 @@ h1 {
   display: block;
   width: 100%;
   height: 100%;
+  appearance: none;
+  -webkit-appearance: none;
   cursor: pointer;
+}
+
+.box-front:focus:not(:focus-visible) {
+  outline: none;
 }
 
 .box-back {
@@ -363,7 +373,11 @@ footer {
 @media (max-width: 560px) {
   .page {
     justify-content: flex-start;
-    padding: max(36px, 8vh) 14px 18px;
+    padding:
+      max(36px, 8vh, env(safe-area-inset-top))
+      max(14px, env(safe-area-inset-right))
+      max(18px, env(safe-area-inset-bottom))
+      max(14px, env(safe-area-inset-left));
   }
 
   h1 {
@@ -384,7 +398,7 @@ footer {
 
   .input-row input {
     padding: 12px 50px 12px 12px;
-    font-size: 13px;
+    font-size: 16px;
   }
 
   .button {

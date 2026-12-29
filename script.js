@@ -27,7 +27,9 @@
     controls.hidden = !flipped;
     hint.classList.toggle("is-hidden", flipped);
     if (flipped) {
-      window.setTimeout(() => input.focus(), 450);
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        window.setTimeout(() => input.focus(), 450);
+      }
     } else {
       frontCard.focus();
     }
@@ -185,7 +187,7 @@
       const blob = await canvasToBlob(canvas);
       const objectUrl = URL.createObjectURL(blob);
       const link = document.createElement("a");
-      link.download = "새해의-작은-상자-2027.png";
+      link.download = "당신의_양_2027.png";
       link.href = objectUrl;
       link.style.display = "none";
       document.body.append(link);
