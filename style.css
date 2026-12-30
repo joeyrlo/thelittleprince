@@ -62,7 +62,7 @@ h1 {
 
 .title-image {
   display: block;
-  width: min(100%, 720px);
+  width: min(76%, 640px);
   height: auto;
   margin: 0 auto;
 }
