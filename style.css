@@ -57,11 +57,14 @@ footer {
 h1 {
   width: 100%;
   margin: 0 0 21px;
-  font-family: "Nanum Myeongjo", "Batang", serif;
-  font-size: clamp(21px, 4vw, 29px);
-  font-weight: 800;
-  letter-spacing: 0.04em;
   text-align: center;
+}
+
+.title-image {
+  display: block;
+  width: min(100%, 720px);
+  height: auto;
+  margin: 0 auto;
 }
 
 .card-scene {
@@ -216,21 +219,15 @@ h1 {
   }
 }
 
-.hint {
+.card-status {
   margin: 14px 0 0;
-  color: var(--muted);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  transition: opacity 200ms ease;
-}
-
-.hint.is-hidden {
-  opacity: 0;
+  line-height: 1.5;
+  text-align: center;
 }
 
 .controls {
   width: min(100%, 560px);
-  margin-top: 21px;
+  margin-top: 16px;
 }
 
 .controls[hidden] {
@@ -251,12 +248,12 @@ h1 {
 .input-row input {
   width: 100%;
   min-width: 0;
-  border: 1px solid rgb(112 147 210 / 55%);
-  border-radius: 4px;
-  padding: 13px 54px 13px 16px;
+  border: 0;
+  border-radius: 8px;
+  padding: 14px 54px 14px 16px;
   background: #10121b;
   color: var(--cream);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .input-row input::placeholder {
@@ -293,15 +290,11 @@ h1 {
   transform: translateY(-50%);
 }
 
-.button svg {
+.button img {
   display: block;
-  width: 19px;
-  height: 19px;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.8;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
 }
 
 .button:hover:not(:disabled) {
@@ -316,11 +309,8 @@ h1 {
 }
 
 .action-row {
-  min-height: 42px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-top: 8px;
+  justify-content: center;
+  padding-top: 14px;
 }
 
 .status {
@@ -335,22 +325,32 @@ h1 {
 
 .secondary-actions {
   flex: 0 0 auto;
-  gap: 8px;
+  gap: 12px;
 }
 
 .button-quiet,
 .button-save {
   display: grid;
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
   place-items: center;
+  border: 0;
   padding: 0;
-  background: transparent;
+  border-radius: 50%;
   color: var(--cream);
+}
+
+.button-quiet {
+  background: #1a1e2b;
+}
+
+.button-save {
+  background: var(--blue);
 }
 
 .button-quiet:hover:not(:disabled),
 .button-save:hover:not(:disabled) {
+  background: #8ba7dc;
   color: var(--cream);
 }
 
@@ -388,30 +388,21 @@ footer {
     width: 100%;
   }
 
-  .hint {
+  .card-status {
     margin-top: 12px;
   }
 
   .controls {
-    margin-top: 18px;
+    margin-top: 14px;
   }
 
   .input-row input {
-    padding: 12px 50px 12px 12px;
+    padding: 13px 50px 13px 12px;
     font-size: 16px;
   }
 
   .button {
     font-size: 12px;
-  }
-
-  .action-row {
-    align-items: center;
-    gap: 8px;
-  }
-
-  .status {
-    font-size: 11px;
   }
 
   footer {

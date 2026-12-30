@@ -9,7 +9,6 @@
   const saveButton = document.querySelector("#save-card");
   const sheepBox = document.querySelector("#sheep-box");
   const status = document.querySelector("#status-message");
-  const hint = document.querySelector("#card-hint");
   const sheep = [];
   const maximumSheep = 3;
 
@@ -25,12 +24,13 @@
     frontCard.inert = flipped;
     backCard.inert = !flipped;
     controls.hidden = !flipped;
-    hint.classList.toggle("is-hidden", flipped);
     if (flipped) {
+      updateAvailability();
       if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
         window.setTimeout(() => input.focus(), 450);
       }
     } else {
+      status.textContent = "상자를 눌러 열어 보세요";
       frontCard.focus();
     }
   };
