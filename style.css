@@ -297,9 +297,17 @@ h1 {
   object-fit: contain;
 }
 
-.button:hover:not(:disabled) {
-  background: var(--cream);
-  border-color: var(--cream);
+@media (hover: hover) and (pointer: fine) {
+  .button:hover:not(:disabled) {
+    background: var(--cream);
+    border-color: var(--cream);
+  }
+
+  .button-quiet:hover:not(:disabled),
+  .button-save:hover:not(:disabled) {
+    background: #8ba7dc;
+    color: var(--cream);
+  }
 }
 
 .button:disabled,
@@ -346,12 +354,6 @@ h1 {
 
 .button-save {
   background: var(--blue);
-}
-
-.button-quiet:hover:not(:disabled),
-.button-save:hover:not(:disabled) {
-  background: #8ba7dc;
-  color: var(--cream);
 }
 
 footer {
